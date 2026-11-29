@@ -11,10 +11,16 @@ const { fg, muted } = tokens.color.content;
 const location = resume.contacts.find((c) => !c.href && !/@|\d{3}/.test(c.label));
 const city = location?.label ?? 'Texas';
 const [first, second] = resume.experience;
+
+/** resume.json uses **bold** and [label](url). The card is plain text. */
+function plain(source: string): string {
+  return source.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[(.+?)\]\((.+?)\)/g, '$1');
+}
+
 const rows = [
   first.role ? `${first.org} · ${first.role}` : first.org,
   second.role ? `${second.org} · ${second.role}` : second.org,
-  resume.achievements[0].replace(/\.$/, ''),
+  plain(resume.achievements[0]).replace(/\.$/, ''),
 ];
 
 export const alt = `Adam Pang's CV: software engineer, ${rows.join('; ')}.`;
